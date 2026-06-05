@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samara Galli Advocacia | Direito Previdenciário</title>
+  <meta name="description" content="Especialista em Auxílio-Acidente, benefícios por incapacidade e LOAS. Atendimento em todo o Brasil. OAB/SC 58.576." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS & VARIABLES
+    ============================================================ */
+    :root {
+      --brown:       #774021;
+      --brown-dark:  #5a2f18;
+      --brown-light: #9a5530;
+      --gold-start:  #C8922A;
+      --gold-mid:    #E8C96A;
+      --gold-end:    #C8922A;
+      --beige:       #C7B7AA;
+      --cream:       #F5F2F2;
+      --white:       #FDFAF8;
+      --text-dark:   #2C1A0E;
+      --text-mid:    #5A3E30;
+      --text-light:  #8B6E5C;
+
+      --grad-gold: linear-gradient(135deg, var(--gold-start), var(--gold-mid), var(--gold-end));
+      --grad-brown: linear-gradient(160deg, #774021 0%, #5a2f18 100%);
+      --grad-hero: linear-gradient(160deg, #3D1A0A 0%, #774021 50%, #5a2f18 100%);
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-sans:    'Raleway', sans-serif;
+      --font-body:    'Montserrat', sans-serif;
+
+      --radius: 2px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .gold-text {
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-start);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--grad-gold);
+      color: var(--brown-dark);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(119,64,33,0.35); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(200,146,42,0.6);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold-mid);
+      background: rgba(200,146,42,0.08);
+    }
+
+    /* Fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: background 0.5s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(61,26,10,0.97);
+      padding: 0.9rem 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-logo-name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.3rem;
+      letter-spacing: 0.18em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--beige);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(253,250,248,0.8);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--grad-gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-mid); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brown-dark) !important;
+      background: var(--grad-gold);
+      padding: 0.6rem 1.4rem;
+      transition: var(--transition) !important;
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      background: var(--grad-hero);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 0 5rem;
+    }
+
+    /* Decorative arcs (brand-inspired) */
+    .hero-arc {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.12);
+      pointer-events: none;
+    }
+    .hero-arc-1 { width: 700px; height: 700px; right: -200px; top: -150px; }
+    .hero-arc-2 { width: 500px; height: 500px; right: -50px; top: 0px; border-color: rgba(200,146,42,0.07); }
+    .hero-arc-3 { width: 300px; height: 300px; right: 100px; top: 100px; border-color: rgba(200,146,42,0.05); }
+
+    /* Grain texture overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--grad-gold);
+    }
+    .hero-eyebrow span {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      display: block;
+    }
+    .hero-title .gold-text { display: block; }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.15rem;
+      color: var(--beige);
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.6;
+      border-left: 2px solid var(--gold-start);
+      padding-left: 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(200,146,42,0.2);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 2.2rem;
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--beige);
+      margin-top: 0.3rem;
+    }
+
+    /* Right column: visual panel */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,146,42,0.2);
+      padding: 3rem;
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px; right: -12px; bottom: -12px;
+      border: 1px solid rgba(200,146,42,0.1);
+      z-index: -1;
+    }
+
+    .hero-logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    /* SVG logo inline recreation */
+    .logo-svg-wrap {
+      width: 100px; height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 0.3rem;
+    }
+    .hero-card-sub {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--beige);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .hero-card-divider {
+      height: 1px;
+      background: var(--grad-gold);
+      margin: 0 auto 2rem;
+      width: 60%;
+    }
+    .hero-card-oab {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--beige);
+      text-align: center;
+    }
+    .hero-card-especialidade {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(253,250,248,0.7);
+      text-align: center;
+      margin-top: 0.8rem;
+    }
+
+    /* ============================================================
+       SECTION: SOBRE
+    ============================================================ */
+    .sobre {
+      padding: 7rem 0;
+      background: var(--white);
+      position: relative;
+    }
+    .sobre::before {
+      content: '"';
+      position: absolute;
+      top: 2rem; left: 3rem;
+      font-family: var(--font-display);
+      font-size: 20rem;
+      color: rgba(119,64,33,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .sobre .container {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .sobre-left h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 2rem;
+    }
+    .sobre-left h2 em {
+      font-style: italic;
+      display: block;
+    }
+
+    .sobre-big-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-mid);
+      border-left: 3px solid var(--gold-start);
+      padding-left: 1.5rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .sobre-text {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .sobre-valores {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sobre-valor {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .sobre-valor-icon {
+      width: 36px; height: 36px;
+      background: var(--grad-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sobre-valor-icon svg {
+      width: 16px; height: 16px;
+      fill: var(--brown-dark);
+    }
+    .sobre-valor-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--brown);
+      margin-bottom: 0.2rem;
+    }
+    .sobre-valor-desc {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    /* Right: credo card */
+    .credo-card {
+      background: var(--grad-brown);
+      padding: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .credo-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.15);
+    }
+    .credo-card::after {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.1);
+    }
+    .credo-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 1.5rem;
+    }
+    .credo-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+    .credo-sub {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--beige);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .sobre-highlights {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .sobre-highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid transparent;
+      border-image: var(--grad-gold) 1;
+    }
+    .sobre-highlight-item span {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: rgba(253,250,248,0.85);
+    }
+    .highlight-icon {
+      width: 8px; height: 8px;
+      background: var(--grad-gold);
+      flex-shrink: 0;
+      transform: rotate(45deg);
+    }
+
+    /* ============================================================
+       SECTION: ÁREAS DE ATUAÇÃO
+    ============================================================ */
+    .areas {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .areas-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+    .areas-header h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      color: var(--brown);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .areas-header p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .area-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: var(--transition);
+    }
+    .area-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--grad-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .area-card:hover { background: var(--brown-dark); }
+    .area-card:hover::before { transform: scaleX(1); }
+    .area-card:hover .area-icon svg { fill: var(--gold-mid); }
+    .area-card:hover .area-title { color: var(--white); }
+    .area-card:hover .area-desc { color: var(--beige); }
+    .area-card:hover .area-num { color: rgba(200,146,42,0.2); }
+
+    .area-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(119,64,33,0.06);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      line-height: 1;
+      transition: color 0.4s;
+    }
+    .area-icon {
+      width: 44px; height: 44px;
+      margin-bottom: 1.5rem;
+    }
+    .area-icon svg {
+      width: 100%; height: 100%;
+      fill: var(--brown);
+      transition: fill 0.4s;
+    }
+    .area-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.25rem;
+      color: var(--brown);
+      margin-bottom: 0.8rem;
+      transition: color 0.4s;
+    }
+    .area-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      transition: color 0.4s;
+    }
+
+    /* Featured card (main service) */
+    .area-card.featured {
+      background: var(--grad-brown);
+      grid-column: span 1;
+    }
+    .area-card.featured .area-num { color: rgba(200,146,42,0.1); }
+    .area-card.featured .area-icon svg { fill: var(--gold-mid); }
+    .area-card.featured .area-title { color: var(--white); }
+    .area-card.featured .area-desc { color: var(--beige); }
+    .area-card.featured::before { transform: scaleX(1); }
+
+    /* ============================================================
+       SECTION: COMO TRABALHAMOS
+    ============================================================ */
+    .como {
+      padding: 7rem 0;
+      background: var(--brown-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .como::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.1);
+      pointer-events: none;
+    }
+
+    .como-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem;
+    }
+    .como-header h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .como-header p {
+      font-size: 0.88rem;
+      color: var(--beige);
+      line-height: 1.8;
+    }
+
+    .etapas {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    /* Connecting line */
+    .etapas::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: calc(12.5%);
+      right: calc(12.5%);
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-start), var(--gold-mid), var(--gold-start), transparent);
+      z-index: 0;
+    }
+
+    .etapa {
+      text-align: center;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .etapa-num {
+      width: 50px; height: 50px;
+      background: var(--grad-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--brown-dark);
+      margin: 0 auto 2rem;
+    }
+    .etapa-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .etapa-desc {
+      font-size: 0.78rem;
+      color: var(--beige);
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       SECTION: DEPOIMENTOS
+    ============================================================ */
+    .depoimentos {
+      padding: 7rem 0;
+      background: var(--white);
+    }
+    .depoimentos-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .depoimentos-header h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      color: var(--brown);
+      line-height: 1.1;
+    }
+
+    .depo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .depo-card {
+      background: var(--cream);
+      padding: 2.5rem;
+      position: relative;
+      border-bottom: 3px solid transparent;
+      border-image: var(--grad-gold) 1;
+      transition: var(--transition);
+    }
+    .depo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(119,64,33,0.1);
+    }
+
+    .depo-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.5rem;
+    }
+    .depo-stars svg {
+      width: 14px; height: 14px;
+      fill: var(--gold-start);
+    }
+
+    .depo-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .depo-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .depo-avatar {
+      width: 42px; height: 42px;
+      background: var(--grad-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--brown-dark);
+      flex-shrink: 0;
+    }
+    .depo-name {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--brown);
+    }
+    .depo-origin {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 0.2rem;
+    }
+
+    /* ============================================================
+       SECTION: CONTATO
+    ============================================================ */
+    .contato {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .contato .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contato-left h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      color: var(--brown);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .contato-left p {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contato-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .contato-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+    .contato-item-icon {
+      width: 42px; height: 42px;
+      background: var(--grad-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contato-item-icon svg {
+      width: 18px; height: 18px;
+      fill: var(--brown-dark);
+    }
+    .contato-item-label {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-start);
+      margin-bottom: 0.3rem;
+    }
+    .contato-item-value {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .contato-item-value a {
+      color: var(--text-mid);
+      transition: color 0.3s;
+    }
+    .contato-item-value a:hover { color: var(--brown); }
+
+    .contato-social {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(119,64,33,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      color: var(--brown);
+    }
+    .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+    .social-link:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: var(--white);
+    }
+
+    /* Formulário */
+    .form-card {
+      background: var(--white);
+      padding: 3rem;
+      border-top: 3px solid transparent;
+      border-image: var(--grad-gold) 1;
+    }
+    .form-card h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .form-card p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(119,64,33,0.2);
+      background: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.3s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold-start);
+      background: var(--white);
+    }
+    .form-group textarea { height: 100px; resize: vertical; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-form {
+      width: 100%;
+      background: var(--grad-gold);
+      border: none;
+      padding: 1rem;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown-dark);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .btn-form:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(200,146,42,0.3);
+    }
+    .btn-form svg { width: 18px; height: 18px; fill: var(--brown-dark); }
+
+    .form-disclaimer {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--text-light);
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       RODAPÉ
+    ============================================================ */
+    .footer {
+      background: #1A0A03;
+      padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(200,146,42,0.15);
+      margin-bottom: 2rem;
+    }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .footer-brand-sub {
+      font-family: var(--font-sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--beige);
+      margin-bottom: 1.2rem;
+    }
+    .footer-brand-desc {
+      font-size: 0.8rem;
+      color: rgba(199,183,170,0.6);
+      line-height: 1.8;
+    }
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .footer-links li a {
+      font-size: 0.8rem;
+      color: rgba(199,183,170,0.6);
+      transition: color 0.3s;
+    }
+    .footer-links li a:hover { color: var(--gold-mid); }
+
+    .footer-contact-item {
+      font-size: 0.8rem;
+      color: rgba(199,183,170,0.6);
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+    .footer-contact-item a { color: inherit; transition: color 0.3s; }
+    .footer-contact-item a:hover { color: var(--gold-mid); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(199,183,170,0.4);
+    }
+    .footer-oab {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: rgba(199,183,170,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================
+       FLOATING WHATSAPP
+    ============================================================ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+    .whatsapp-tooltip {
+      background: var(--brown-dark);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition);
+      pointer-events: none;
+      border-left: 2px solid var(--gold-start);
+    }
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .whatsapp-btn {
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: var(--transition);
+      animation: pulse-green 3s infinite;
+    }
+    .whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 6px 40px rgba(37,211,102,0.65); }
+    }
+
+    /* ============================================================
+       MOBILE NAV OVERLAY
+    ============================================================ */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61,26,10,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--gold-mid); }
+    .mobile-nav-close {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      font-family: var(--font-display);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero .container { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .sobre .container { grid-template-columns: 1fr; gap: 3rem; }
+      .areas-grid { grid-template-columns: repeat(2, 1fr); }
+      .etapas { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+      .etapas::before { display: none; }
+      .depo-grid { grid-template-columns: repeat(2, 1fr); }
+      .contato .container { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 7rem 0 4rem; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .etapas { grid-template-columns: 1fr; }
+      .depo-grid { grid-template-columns: 1fr; }
+      .sobre-valores { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#inicio" class="nav-logo">
+      <span class="nav-logo-name">Samara Galli</span>
+      <span class="nav-logo-sub">Advocacia</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#areas">Áreas</a></li>
+      <li><a href="#como">Como Trabalhamos</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato" class="nav-cta">Fale Conosco</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <a href="#sobre" class="mobile-link">Sobre</a>
+  <a href="#areas" class="mobile-link">Áreas</a>
+  <a href="#como" class="mobile-link">Como Trabalhamos</a>
+  <a href="#depoimentos" class="mobile-link">Depoimentos</a>
+  <a href="#contato" class="mobile-link">Contato</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="inicio">
+  <div class="hero-arc hero-arc-1"></div>
+  <div class="hero-arc hero-arc-2"></div>
+  <div class="hero-arc hero-arc-3"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Direito Previdenciário · Desde 2018</span>
+      </div>
+
+      <h1 class="hero-title">
+        <em>Seu direito</em>
+        não depende
+        <span class="gold-text">de piorar.</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Benefício não é favor. É lei + prova.<br>
+        Eu cuido dos dois — em todo o Brasil.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/5549991890217?text=Ol%C3%A1%2C+Dra.+Samara%21+Gostaria+de+avaliar+meu+caso+previdenci%C3%A1rio." target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--brown-dark)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.849L0 24l6.335-1.611A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.369l-.36-.213-3.76.955.996-3.635-.235-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+          Avaliar Meu Caso Agora
+        </a>
+        <a href="#areas" class="btn-outline">Conheça as Áreas</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+7</div>
+          <div class="hero-stat-label">Anos de experiência</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">BR</div>
+          <div class="hero-stat-label">Atendimento nacional</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">OAB</div>
+          <div class="hero-stat-label">SC 58.576</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right visual card -->
+    <div class="hero-visual">
+      <div class="hero-card reveal">
+        <div class="hero-logo-container">
+          <!-- Inline SVG version of the SG monogram -->
+          <svg class="logo-svg-wrap" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#C8922A"/>
+                <stop offset="50%" style="stop-color:#E8C96A"/>
+                <stop offset="100%" style="stop-color:#C8922A"/>
+              </linearGradient>
+            </defs>
+            <!-- Circle -->
+            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#g1)" stroke-width="1.5" opacity="0.4"/>
+            <!-- S shape stylized -->
+            <path d="M38 30 C28 30 24 36 24 42 C24 52 36 54 44 57 C52 60 58 63 58 70 C58 77 52 72 44 72" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M62 70 C72 70 76 64 76 58 C76 48 64 46 56 43 C48 40 42 37 42 30 C42 23 48 28 56 28" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="hero-card-title">Samara Galli</div>
+        <div class="hero-card-sub">Advocacia</div>
+        <div class="hero-card-divider"></div>
+        <div class="hero-card-oab">OAB/SC 58.576</div>
+        <div class="hero-card-especialidade">Direito Previdenciário</div>
+        <div class="sobre-highlights" style="margin-top:1.8rem">
+          <div class="sobre-highlight-item">
+            <div class="highlight-icon"></div>
+            <span>Auxílio-Acidente · Sequela e Incapacidade</span>
+          </div>
+          <div class="sobre-highlight-item">
+            <div class="highlight-icon"></div>
+            <span>BPC/LOAS · Vulnerabilidade Social</span>
+          </div>
+          <div class="sobre-highlight-item">
+            <div class="highlight-icon"></div>
+            <span>Recurso e ação após negativa do INSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOBRE
+============================================================ -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-left reveal">
+      <span class="section-label">Sobre o Escritório</span>
+      <h2>Estratégia e prova<br><em>para cada caso.</em></h2>
+
+      <p class="sobre-big-quote">
+        "Muita gente tem sequela de verdade e é tratada como número numa perícia de minutos.
+        Meu trabalho é transformar dor e laudos soltos em um caso bem montado."
+      </p>
+
+      <p class="sobre-text">
+        Desde 2018, a <strong>Dra. Samara Cardoso Galli Blanco</strong> atua com dedicação exclusiva ao Direito Previdenciário,
+        com foco em benefícios por incapacidade e vulnerabilidade social. Com sede em Chapecó/SC,
+        o escritório realiza atendimentos em todo o Brasil, de forma presencial e online.
+      </p>
+      <p class="sobre-text">
+        A atuação vai além do simples requerimento administrativo: cada caso é analisado com rigor técnico,
+        com ênfase na organização de provas, no preparo para perícia e na escolha estratégica do benefício correto —
+        seja Auxílio-Acidente, Aposentadoria por Incapacidade, Auxílio por Incapacidade Temporária ou BPC/LOAS.
+      </p>
+      <p class="sobre-text">
+        Dra. Samara se dedica a traduzir a lei em linguagem acessível para quem mais precisa,
+        oferecendo atendimento humanizado com rigor técnico e estratégia personalizada para cada caso.
+      </p>
+
+      <div class="sobre-valores reveal reveal-delay-2">
+        <div class="sobre-valor">
+          <div class="sobre-valor-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <div>
+            <div class="sobre-valor-label">Estratégia</div>
+            <div class="sobre-valor-desc">Pedido certo, prova forte e caminho claro desde o início.</div>
+          </div>
+        </div>
+        <div class="sobre-valor">
+          <div class="sobre-valor-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <div>
+            <div class="sobre-valor-label">Clareza</div>
+            <div class="sobre-valor-desc">Sem juridiquês. Você sabe o que está acontecendo, etapa por etapa.</div>
+          </div>
+        </div>
+        <div class="sobre-valor">
+          <div class="sobre-valor-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div>
+            <div class="sobre-valor-label">Proteção</div>
+            <div class="sobre-valor-desc">Você não fica perdido. A Dra. Samara conduz todo o processo.</div>
+          </div>
+        </div>
+        <div class="sobre-valor">
+          <div class="sobre-valor-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div>
+            <div class="sobre-valor-label">Atendimento Nacional</div>
+            <div class="sobre-valor-desc">Sede em Chapecó/SC, atendimento em todo o Brasil.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="credo-card reveal reveal-delay-2">
+      <div class="credo-label">Nosso Credo</div>
+      <blockquote class="credo-quote">
+        "Benefício não é favor.<br>
+        É direito quando a lei e a prova estão do seu lado."
+      </blockquote>
+      <p class="credo-sub">
+        O INSS negar não significa que acabou. Na maioria das vezes,
+        é apenas o começo. Com o pedido certo e a prova organizada,
+        o caminho para o benefício existe — e nós o percorremos juntos.
+      </p>
+      <div class="sobre-highlights">
+        <div class="sobre-highlight-item">
+          <div class="highlight-icon"></div>
+          <span>Atuação desde 2018 em Direito Previdenciário</span>
+        </div>
+        <div class="sobre-highlight-item">
+          <div class="highlight-icon"></div>
+          <span>Especialização em Auxílio-Acidente e BPC/LOAS</span>
+        </div>
+        <div class="sobre-highlight-item">
+          <div class="highlight-icon"></div>
+          <span>Atendimento em todo o Direito Previdenciário</span>
+        </div>
+        <div class="sobre-highlight-item">
+          <div class="highlight-icon"></div>
+          <span>Atendimento humanizado, linguagem acessível</span>
+        </div>
+        <div class="sobre-highlight-item">
+          <div class="highlight-icon"></div>
+          <span>Sem reclamações registradas · Reclame Aqui</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ÁREAS DE ATUAÇÃO
+============================================================ -->
+<section class="areas" id="areas">
+  <div class="container">
+    <div class="areas-header reveal">
+      <span class="section-label">Áreas de Atuação</span>
+      <h2>Especialidade em foco,<br><em>Previdenciário completo</em></h2>
+      <p>A atuação é focada em benefícios por incapacidade e vulnerabilidade — mas abrange <strong>todo o Direito Previdenciário</strong>. Se é INSS, nós cuidamos.</p>
+    </div>
+
+    <!-- BLOCO 1: Especialidades em destaque -->
+    <div style="margin-bottom:1.5px">
+      <div style="font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold-start);padding:0.8rem 0 1rem;border-bottom:1px solid rgba(200,146,42,0.2);margin-bottom:1.5px">
+        ★ &nbsp; Especialidades em destaque
+      </div>
+    </div>
+
+    <div class="areas-grid" style="margin-bottom:3rem">
+
+      <!-- FEATURED: Auxílio-Acidente -->
+      <div class="area-card featured reveal">
+        <div class="area-num">01</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </div>
+        <div class="area-title">Auxílio-Acidente</div>
+        <p class="area-desc">
+          Ficou com sequela após acidente ou doença e ainda trabalha com limitação?
+          Você pode ter direito — sem precisar estar inválido. Analisamos nexo, redução funcional e montamos a prova certa.
+        </p>
+      </div>
+
+      <!-- BPC/LOAS -->
+      <div class="area-card reveal reveal-delay-1">
+        <div class="area-num">02</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <div class="area-title">BPC / LOAS</div>
+        <p class="area-desc">
+          Benefício para pessoas com deficiência ou idosos em situação de vulnerabilidade.
+          A organização correta da documentação socioeconômica e médica é decisiva para a aprovação.
+        </p>
+      </div>
+
+      <!-- Benefícios por Incapacidade -->
+      <div class="area-card reveal reveal-delay-2">
+        <div class="area-num">03</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z"/></svg>
+        </div>
+        <div class="area-title">Benefícios por Incapacidade</div>
+        <p class="area-desc">
+          Auxílio por Incapacidade Temporária (antigo auxílio-doença) e Aposentadoria por Incapacidade Permanente.
+          Avaliamos seu caso, preparamos a perícia e acompanhamos cada etapa.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- BLOCO 2: Todo o Previdenciário -->
+    <div style="margin-bottom:1.5px">
+      <div style="font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--text-light);padding:0.8rem 0 1rem;border-bottom:1px solid rgba(119,64,33,0.12);margin-bottom:1.5px">
+        ◇ &nbsp; Todo o Direito Previdenciário
+      </div>
+    </div>
+
+    <div class="areas-grid">
+
+      <!-- Aposentadorias -->
+      <div class="area-card reveal">
+        <div class="area-num">04</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div class="area-title">Aposentadorias</div>
+        <p class="area-desc">
+          Por idade, tempo de contribuição, pontos, especial ou rural. Planejamento previdenciário para antecipar
+          a melhor data e garantir o maior benefício possível.
+        </p>
+      </div>
+
+      <!-- Pensão por Morte e Salário Maternidade -->
+      <div class="area-card reveal reveal-delay-1">
+        <div class="area-num">05</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+        </div>
+        <div class="area-title">Pensão por Morte e Outros</div>
+        <p class="area-desc">
+          Pensão por morte, salário-maternidade, salário-família e demais benefícios previdenciários.
+          Se é INSS e foi negado ou precisa de orientação, atendemos.
+        </p>
+      </div>
+
+      <!-- Recurso e Revisão -->
+      <div class="area-card reveal reveal-delay-2">
+        <div class="area-num">06</div>
+        <div class="area-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 6l-1-2H5v17h2v-7h5l1 2h7V6h-6zm4 8h-4l-1-2H7V6h5l1 2h5v6z"/></svg>
+        </div>
+        <div class="area-title">Recurso, Revisão e Ação Judicial</div>
+        <p class="area-desc">
+          INSS negou, deu alta indevida ou o benefício está errado? Analisamos a carta de indeferimento,
+          identificamos o erro e agimos — administrativamente ou na Justiça.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CTA abaixo das áreas -->
+    <div class="reveal" style="text-align:center;margin-top:3.5rem">
+      <p style="font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--text-mid);margin-bottom:1.5rem">
+        Não sabe qual benefício é o seu caso? A gente descobre juntos.
+      </p>
+      <a href="https://wa.me/5549991890217?text=Ol%C3%A1%2C+Dra.+Samara%21+Quero+saber+se+tenho+direito+a+algum+benef%C3%ADcio+previdenci%C3%A1rio." target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:var(--brown-dark)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.849L0 24l6.335-1.611A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.369l-.36-.213-3.76.955.996-3.635-.235-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        Avaliar Meu Caso Gratuitamente
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     COMO TRABALHAMOS
+============================================================ -->
+<section class="como" id="como">
+  <div class="container">
+    <div class="como-header reveal">
+      <span class="section-label" style="color:var(--gold-mid)">Nosso Método</span>
+      <h2>Prova & Rota:<br><em>do caso ao benefício</em></h2>
+      <p style="color:var(--beige)">
+        Trabalhamos com um método estruturado que garante que você
+        chegue à perícia ou ao juiz com o caso mais sólido possível.
+      </p>
+    </div>
+
+    <div class="etapas">
+      <div class="etapa reveal">
+        <div class="etapa-num">01</div>
+        <div class="etapa-title">Triagem e Diagnóstico</div>
+        <p class="etapa-desc">
+          Em 10 minutos você sabe se o seu caso tem caminho.
+          Analisamos acidente, sequela, atividade e histórico no INSS.
+        </p>
+      </div>
+      <div class="etapa reveal reveal-delay-1">
+        <div class="etapa-num">02</div>
+        <div class="etapa-title">Rota do Benefício</div>
+        <p class="etapa-desc">
+          Definimos qual benefício é o certo para o seu caso — Auxílio-Acidente,
+          BPC/LOAS, Aposentadoria por Incapacidade ou Auxílio Temporário.
+        </p>
+      </div>
+      <div class="etapa reveal reveal-delay-2">
+        <div class="etapa-num">03</div>
+        <div class="etapa-title">Prova e Estratégia</div>
+        <p class="etapa-desc">
+          Organizamos laudos, exames e documentos. Preparamos o caso e você
+          para a perícia — com narrativa técnica que o perito e o juiz valorizam.
+        </p>
+      </div>
+      <div class="etapa reveal reveal-delay-3">
+        <div class="etapa-num">04</div>
+        <div class="etapa-title">Ação e Resultado</div>
+        <p class="etapa-desc">
+          Requerimento, recurso ou ação judicial — conforme o caso.
+          Você acompanha cada etapa com clareza sobre prazos e próximos passos.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEPOIMENTOS
+============================================================ -->
+<section class="depoimentos" id="depoimentos">
+  <div class="container">
+    <div class="depoimentos-header reveal">
+      <span class="section-label">Depoimentos</span>
+      <h2>O que dizem nossos <em style="font-family:var(--font-display);font-style:italic">clientes</em></h2>
+    </div>
+
+    <div class="depo-grid">
+
+      <div class="depo-card reveal">
+        <div class="depo-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="depo-quote">
+          "O INSS havia negado meu auxílio-acidente duas vezes. A Dra. Samara analisou meu caso,
+          organizou minha documentação e me preparou para a perícia. Consegui o benefício e
+          finalmente me senti ouvido."
+        </p>
+        <div class="depo-author">
+          <div class="depo-avatar">R</div>
+          <div>
+            <div class="depo-name">Roberto M.</div>
+            <div class="depo-origin">Trabalhador CLT · Florianópolis/SC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card reveal reveal-delay-1">
+        <div class="depo-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="depo-quote">
+          "Minha mãe tinha direito ao BPC há anos, mas nunca conseguiu. A Dra. Samara explicou tudo
+          com paciência, organizou os documentos e o processo foi aprovado. Profissional
+          extremamente dedicada e humana."
+        </p>
+        <div class="depo-author">
+          <div class="depo-avatar">C</div>
+          <div>
+            <div class="depo-name">Carla F.</div>
+            <div class="depo-origin">Familiar de beneficiário · São Paulo/SP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="depo-card reveal reveal-delay-2">
+        <div class="depo-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="depo-quote">
+          "Trabalho com sequela há 3 anos e achava que não tinha direito ao auxílio-acidente porque
+          ainda trabalho. A Dra. Samara me mostrou que estava errado. Atendimento online, rápido,
+          claro e sem enrolação."
+        </p>
+        <div class="depo-author">
+          <div class="depo-avatar">A</div>
+          <div>
+            <div class="depo-name">Anderson L.</div>
+            <div class="depo-origin">Autônomo · Curitiba/PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTATO
+============================================================ -->
+<section class="contato" id="contato">
+  <div class="container">
+
+    <div class="contato-left reveal">
+      <span class="section-label">Entre em Contato</span>
+      <h2>Vamos avaliar<br><em>o seu caso</em></h2>
+      <p>
+        O primeiro passo é entender se você tem direito.
+        Entre em contato pelo WhatsApp ou preencha o formulário —
+        respondemos com agilidade e sem custo inicial.
+      </p>
+
+      <div class="contato-items">
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.849L0 24l6.335-1.611A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.369l-.36-.213-3.76.955.996-3.635-.235-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+          </div>
+          <div>
+            <div class="contato-item-label">WhatsApp</div>
+            <div class="contato-item-value">
+              <a href="https://wa.me/5549991890217" target="_blank">(49) 9 9189-0217</a><br>
+              <a href="https://wa.me/5549991921778" target="_blank">(49) 9 9192-1778</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="contato-item-label">Endereço</div>
+            <div class="contato-item-value">
+              Rua Getúlio Dorneles Vargas, 171-S<br>
+              Sala 202 · Centro · Chapecó/SC<br>
+              CEP 89801-001
+            </div>
+          </div>
+        </div>
+
+        <div class="contato-item">
+          <div class="contato-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 3a7 7 0 110 14A7 7 0 0112 5zm0 1v6l5 3-1 1.7-5.5-3.2V6z"/></svg>
+          </div>
+          <div>
+            <div class="contato-item-label">Atendimento</div>
+            <div class="contato-item-value">
+              Presencial em Chapecó/SC<br>
+              Online para todo o Brasil
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contato-social">
+        <a href="https://www.instagram.com/samaragalliadvocacia/" target="_blank" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <span style="font-size:0.75rem;color:var(--text-light);font-family:var(--font-sans)">@samaragalliadvocacia</span>
+      </div>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-card reveal reveal-delay-2">
+      <h3>Avalie o seu caso</h3>
+      <p>Preencha abaixo e entraremos em contato em breve.</p>
+
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" placeholder="(XX) 9 XXXX-XXXX" />
+        </div>
+        <div class="form-group">
+          <label>Estado</label>
+          <select>
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option selected>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Tipo de caso</label>
+        <select>
+          <option value="">Selecione o benefício</option>
+          <option>Auxílio-Acidente (sequela / limitação)</option>
+          <option>BPC / LOAS (deficiência ou idoso)</option>
+          <option>Aposentadoria por Incapacidade</option>
+          <option>Auxílio por Incapacidade Temporária</option>
+          <option>Recurso / INSS negou</option>
+          <option>Não sei, preciso de orientação</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Descreva brevemente seu caso</label>
+        <textarea placeholder="Ex: Sofri acidente de trabalho em 2022, fiquei com sequela no joelho e ainda trabalho com dor. O INSS negou meu pedido..."></textarea>
+      </div>
+
+      <button class="btn-form" onclick="window.open('https://wa.me/5549991890217?text=Ol%C3%A1%2C+Dra.+Samara%21+Quero+avaliar+meu+caso+previdenci%C3%A1rio.','_blank')">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.849L0 24l6.335-1.611A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.369l-.36-.213-3.76.955.996-3.635-.235-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+
+      <p class="form-disclaimer">
+        As informações compartilhadas são confidenciais e protegidas pelo sigilo profissional.
+        O contato inicial é gratuito e não gera obrigação.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     RODAPÉ
+============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Samara Galli</div>
+        <div class="footer-brand-sub">Advocacia</div>
+        <p class="footer-brand-desc">
+          Especialista em Direito Previdenciário. Atendimento humanizado,
+          estratégia técnica e linguagem acessível para quem mais precisa.
+          Atendemos em todo o Brasil.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#areas">Áreas de Atuação</a></li>
+          <li><a href="#como">Como Trabalhamos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact-item">
+          <a href="https://wa.me/5549991890217" target="_blank">(49) 9 9189-0217</a>
+        </div>
+        <div class="footer-contact-item">
+          <a href="https://wa.me/5549991921778" target="_blank">(49) 9 9192-1778</a>
+        </div>
+        <div class="footer-contact-item">
+          Rua Getúlio D. Vargas, 171-S, Sala 202<br>
+          Centro · Chapecó/SC · 89801-001
+        </div>
+        <div class="footer-contact-item" style="margin-top:1rem">
+          <a href="https://www.instagram.com/samaragalliadvocacia/" target="_blank">@samaragalliadvocacia</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copy">
+        © 2025 Samara Galli Advocacia · Todos os direitos reservados
+      </span>
+      <span class="footer-oab">
+        OAB/SC 58.576 · Samara Cardoso Galli Blanco · Direito Previdenciário
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     BOTÃO FLUTUANTE WHATSAPP
+============================================================ -->
+<div class="whatsapp-float">
+  <div class="whatsapp-tooltip">Fale com a Dra. Samara</div>
+  <a class="whatsapp-btn" href="https://wa.me/5549991890217?text=Ol%C3%A1%2C+Dra.+Samara%21+Gostaria+de+avaliar+meu+caso+previdenci%C3%A1rio." target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.849L0 24l6.335-1.611A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.369l-.36-.213-3.76.955.996-3.635-.235-.374A9.818 9.818 0 012.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* Navbar scroll effect */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Hamburger menu */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileNavClose = document.getElementById('mobileNavClose');
+
+  hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+  mobileNavClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileNav.classList.remove('open'));
+  });
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Smooth anchor for all links */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
